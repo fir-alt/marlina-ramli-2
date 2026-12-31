@@ -353,6 +353,60 @@
     }
     .gallery-item:hover { transform: scale(1.03); }
 
+    /* ================= SLIDE 6: AMPLOP DIGITAL (E-WALLET / DANA) ================= */
+    .gift-card {
+      background: linear-gradient(135deg, #FFFDF9, #F6EFE2);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.85rem;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(158, 123, 54, 0.08);
+    }
+    .gift-card::after {
+      content: "";
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(197, 160, 89, 0.12);
+    }
+    .gift-bank {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .gift-number {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      margin-bottom: 0.1rem;
+    }
+    .gift-owner { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.65rem; }
+    .btn-copy {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.25s ease;
+    }
+    .btn-copy:hover { background: var(--gold-dark); }
+
     /* ================= SLIDE 7: RSVP & UCAPAN ================= */
     .rsvp-form { text-align: left; }
     .form-group { margin-bottom: 0.65rem; }
@@ -518,7 +572,7 @@
     <circle cx="24" cy="24" r="6" fill="#C5A059" opacity="0.65"/>
   </svg>
 
-  <div id="slide-indicator">1 / 7</div>
+  <div id="slide-indicator">1 / 8</div>
   <button id="music-btn" onclick="toggleMusic()" title="Putar / Jeda Musik">♪</button>
   <div id="toast">Notifikasi</div>
   <div id="lightbox" onclick="closeLightbox()">
@@ -636,6 +690,32 @@
       </div>
     </section>
 
+    <!-- SLIDE 6: AMPLOP DIGITAL (E-WALLET / DANA) -->
+    <section class="slide" data-index="5">
+      <div class="slide-inner">
+        <div class="frame-card">
+          <h2 class="section-title font-script anim d1">Amplop Digital</h2>
+          <p class="section-subtitle anim d1">Doa restu Anda merupakan karunia terindah. Jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:</p>
+
+          <!-- DANA / E-WALLET MARLINA -->
+          <div class="gift-card anim d2">
+            <div class="gift-bank">DANA / E-Wallet</div>
+            <div class="gift-number" id="rek1">0852-1638-7241</div>
+            <div class="gift-owner">a.n. Marlina</div>
+            <button class="btn-copy" onclick="copyText('085216387241', 'Nomor DANA Marlina')">📋 Salin Nomor</button>
+          </div>
+
+          <!-- DANA / E-WALLET MUHAMMAD RAMLI ANANDA MAS -->
+          <div class="gift-card anim d3">
+            <div class="gift-bank">DANA / E-Wallet</div>
+            <div class="gift-number" id="rek2">0853-9907-7349</div>
+            <div class="gift-owner">a.n. Muhammad Ramli Ananda Mas</div>
+            <button class="btn-copy" onclick="copyText('085399077349', 'Nomor DANA Ramli')">📋 Salin Nomor</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SLIDE 7: RSVP & UCAPAN -->
     <section class="slide" data-index="6">
       <div class="slide-inner">
@@ -706,7 +786,8 @@
     <button class="nav-btn" onclick="goToSlide(2)"><span class="ico">💑</span><span>Profil</span></button>
     <button class="nav-btn" onclick="goToSlide(3)"><span class="ico">📅</span><span>Acara</span></button>
     <button class="nav-btn" onclick="goToSlide(4)"><span class="ico">📷</span><span>Galeri</span></button>
-    <button class="nav-btn" onclick="goToSlide(5)"><span class="ico">💬</span><span>Ucapan</span></button>
+    <button class="nav-btn" onclick="goToSlide(5)"><span class="ico">🎁</span><span>Amplop</span></button>
+    <button class="nav-btn" onclick="goToSlide(6)"><span class="ico">💬</span><span>Ucapan</span></button>
   </nav>
 
   <!-- SCRIPT UMUM -->
@@ -742,15 +823,16 @@
     let currentSlide = 0;
     let isOpened = false;
 
-   function updateNav() {
-    indicator.innerText = `${currentSlide + 1} / ${slides.length}`;
-    navBtns.forEach(btn => btn.classList.remove('active'));
-    if (currentSlide === 0 || currentSlide === 1) navBtns[0].classList.add('active');
-    else if (currentSlide === 2) navBtns[1].classList.add('active');
-    else if (currentSlide === 3) navBtns[2].classList.add('active');
-    else if (currentSlide === 4) navBtns[3].classList.add('active');
-    else navBtns[4].classList.add('active');
-  }
+    function updateNav() {
+      indicator.innerText = `${currentSlide + 1} / ${slides.length}`;
+      navBtns.forEach(btn => btn.classList.remove('active'));
+      if (currentSlide === 0 || currentSlide === 1) navBtns[0].classList.add('active');
+      else if (currentSlide === 2) navBtns[1].classList.add('active');
+      else if (currentSlide === 3) navBtns[2].classList.add('active');
+      else if (currentSlide === 4) navBtns[3].classList.add('active');
+      else if (currentSlide === 5) navBtns[4].classList.add('active');
+      else navBtns[5].classList.add('active');
+    }
 
     function goToSlide(index) {
       if (index < 0 || index >= slides.length || index === currentSlide) return;

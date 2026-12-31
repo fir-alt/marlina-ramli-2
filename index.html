@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Wedding of Marlina & Ramli</title>
+  <meta name="description" content="Rabu, 13 Januari 2027 • Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i pada acara pernikahan kami.">
+
+  <!-- Open Graph / Preview WhatsApp & Medsos -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Wedding of Marlina & Ramli">
+  <meta property="og:description" content="Rabu, 13 Januari 2027 • Buttu Ela / Limboro">
+  <meta property="og:image" content="https://fir-alt.github.io/marlina-ramli/cover.jpg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --bg-soft: #F5EFE6;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --gold: #C5A059;
+      --gold-dark: #9E7B36;
+      --gold-light: #E9D8B0;
+      --text-dark: #332E28;
+      --text-muted: #6E655B;
+      --border-soft: #E5DAC4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .font-script { font-family: 'Great Vibes', cursive; font-weight: 400; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .font-arabic { font-family: 'Amiri', serif; direction: rtl; }
+
+    /* ================= EFEK KELOPAK BUNGA JATUH ================= */
+    #petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      background: linear-gradient(135deg, #F6E2CE, #DFB98A);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.72;
+      animation: fall linear infinite;
+      box-shadow: 0 2px 6px rgba(197, 160, 89, 0.2);
+    }
+
+    @keyframes fall {
+      0% { transform: translate(0, -10vh) rotate(0deg) scale(1); opacity: 0; }
+      10% { opacity: 0.75; }
+      90% { opacity: 0.65; }
+      100% { transform: translate(var(--drift), 110vh) rotate(var(--rot)) scale(0.85); opacity: 0; }
+    }
+
+    /* ================= ORNAMEN BUNGA SUDUT ================= */
+    .corner-flower {
+      position: fixed;
+      width: 140px;
+      height: 140px;
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0.85;
+      animation: sway 6s ease-in-out infinite alternate;
+    }
+    .corner-tl { top: -18px; left: -18px; transform-origin: top left; }
+    .corner-br { bottom: 52px; right: -18px; transform: rotate(180deg); transform-origin: bottom right; animation-delay: -3s; }
+
+    @keyframes sway {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(5deg) scale(1.04); }
+    }
+    .corner-br {
+      animation-name: swayBR;
+    }
+    @keyframes swayBR {
+      0% { transform: rotate(180deg) scale(1); }
+      100% { transform: rotate(185deg) scale(1.04); }
+    }
+
+    /* ================= COVER OVERLAY ================= */
+    #cover {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      color: #fff;
+      background-color: #2b2620;
+      overflow: hidden;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    }
+    #cover.open {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cover-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      animation: zoomSlow 18s ease-in-out infinite alternate;
+    }
+    @keyframes zoomSlow {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(20, 16, 12, 0.45), rgba(20, 16, 12, 0.78));
+      z-index: -1;
+    }
+    .cover-subtitle {
+      font-size: 0.8rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: var(--gold-light);
+    }
+    .cover-title {
+      font-size: 3.7rem;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      color: #FFF4DC;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+    .guest-box {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 1rem 2rem;
+      border-radius: 14px;
+      margin-bottom: 2rem;
+      max-width: 92%;
+    }
+    .guest-box p { font-size: 0.82rem; opacity: 0.95; }
+    .guest-name { font-size: 1.2rem; font-weight: 600; margin: 0.25rem 0; color: #fff; }
+
+    /* ================= TOMBOL ================= */
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      box-shadow: 0 6px 18px rgba(158, 123, 54, 0.38);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(158, 123, 54, 0.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-dark);
+      border: 1.5px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover { background: var(--gold); color: #fff; }
+
+    /* ================= SISTEM SLIDE (POWERPOINT STYLE) ================= */
+    #slider {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at top right, #FBF4E7, var(--bg-cream) 55%, #F2E8D8);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 1.5rem 1rem 5.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(40px) scale(0.96);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: translateY(-40px) scale(0.96);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 500px;
+      margin: auto;
+      text-align: center;
+    }
+
+    /* Animasi elemen dalam slide aktif */
+    .slide .anim {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .slide.active .anim {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slide.active .anim.d1 { transition-delay: 0.15s; }
+    .slide.active .anim.d2 { transition-delay: 0.3s; }
+    .slide.active .anim.d3 { transition-delay: 0.45s; }
+    .slide.active .anim.d4 { transition-delay: 0.6s; }
+
+    /* ================= CARD FRAME ================= */
+    .frame-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 1.8rem 1.35rem;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(158, 123, 54, 0.12);
+    }
+    .frame-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(197, 160, 89, 0.45);
+      border-radius: 17px;
+      pointer-events: none;
+    }
+
+    .section-title { font-size: 2.5rem; color: var(--gold); line-height: 1.15; margin-bottom: 0.25rem; }
+    .section-subtitle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.15rem; }
+    .ornament { width: 64px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0.75rem auto; }
+
+    /* ================= SLIDE 1: HERO ================= */
+    .hero-photo {
+      width: 210px;
+      height: 270px;
+      object-fit: cover;
+      border-radius: 110px 110px 20px 20px;
+      border: 4px solid #fff;
+      box-shadow: 0 12px 28px rgba(158, 123, 54, 0.22);
+      margin: 0.75rem auto 1.1rem;
+      animation: floatSoft 4.5s ease-in-out infinite;
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .hero-couple { font-size: 3.1rem; color: var(--gold-dark); line-height: 1.1; }
+    .hero-date { font-size: 0.95rem; letter-spacing: 3.5px; color: var(--text-muted); margin-top: 0.4rem; font-weight: 500; }
+
+    /* ================= SLIDE 2: AYAT & SALAM ================= */
+    .arabic-text { font-size: 1.38rem; color: var(--gold-dark); line-height: 1.95; margin-bottom: 0.65rem; }
+    .ayat-text { font-size: 0.84rem; font-style: italic; color: #554D44; line-height: 1.7; }
+    .ayat-source { margin-top: 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--gold-dark); }
+
+    /* ================= SLIDE 3: MEMPELAI ================= */
+    .person-card img {
+      width: 118px;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      padding: 3px;
+      background: #fff;
+      margin-bottom: 0.55rem;
+      box-shadow: 0 6px 16px rgba(158, 123, 54, 0.16);
+    }
+    .person-name { font-size: 1.32rem; color: var(--gold-dark); margin-bottom: 0.2rem; }
+    .person-parents { font-size: 0.8rem; color: var(--text-muted); }
+    .ampersand { font-size: 2.3rem; color: var(--gold); line-height: 1; margin: 0.45rem 0; }
+
+    /* ================= SLIDE 4: ACARA & COUNTDOWN ================= */
+    .event-box h3 { font-size: 1.35rem; color: var(--gold-dark); margin-bottom: 0.4rem; }
+    .event-info { font-size: 0.88rem; margin-bottom: 0.2rem; }
+    .countdown { display: flex; justify-content: center; gap: 8px; margin: 1.15rem 0; }
+    .cd-box {
+      background: #FAF5EC;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 9px 6px;
+      min-width: 62px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    }
+    .cd-num { font-size: 1.3rem; font-weight: 600; color: var(--gold-dark); display: block; line-height: 1.2; }
+    .cd-label { font-size: 0.65rem; text-transform: uppercase; color: var(--text-muted); }
+    .event-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 0.9rem; }
+
+    /* ================= SLIDE 5: GALERI ================= */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .gallery-item {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+    .gallery-item:hover { transform: scale(1.03); }
+
+    /* ================= SLIDE 6: AMPLOP DIGITAL (REKENING & E-WALLET) ================= */
+    .gift-card {
+      background: linear-gradient(135deg, #FFFDF9, #F6EFE2);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.85rem;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(158, 123, 54, 0.08);
+    }
+    .gift-card::after {
+      content: "";
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: rgba(197, 160, 89, 0.12);
+    }
+    .gift-bank {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .gift-number {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      margin-bottom: 0.1rem;
+    }
+    .gift-owner { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.65rem; }
+    .btn-copy {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.25s ease;
+    }
+    .btn-copy:hover { background: var(--gold-dark); }
+
+    /* ================= SLIDE 7: RSVP & UCAPAN ================= */
+    .rsvp-form { text-align: left; }
+    .form-group { margin-bottom: 0.65rem; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .form-control {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #DDD3C2;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.84rem;
+      background: #FCFBF9;
+    }
+    .form-control:focus { outline: none; border-color: var(--gold); }
+    .wishes-list {
+      margin-top: 1rem;
+      max-height: 155px;
+      overflow-y: auto;
+      text-align: left;
+      padding-right: 4px;
+    }
+    .wish-item {
+      background: #FAF8F3;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin-bottom: 7px;
+    }
+    .wish-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+    .wish-name { font-weight: 600; font-size: 0.82rem; }
+    .wish-badge { font-size: 0.66rem; padding: 1px 7px; border-radius: 10px; background: #EFE7D8; color: var(--gold-dark); }
+    .wish-text { font-size: 0.78rem; color: #444; }
+    .wish-time { font-size: 0.64rem; color: #999; margin-top: 2px; }
+
+    /* ================= NAVIGASI BAWAH ================= */
+    #bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 50px;
+      padding: 6px 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-family: 'Poppins', sans-serif;
+      padding: 6px 9px;
+      border-radius: 30px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transition: all 0.25s ease;
+    }
+    .nav-btn span.ico { font-size: 0.95rem; line-height: 1; }
+    .nav-btn.active {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    /* ================= TOMBOL MUSIK, LIGHTBOX & TOAST ================= */
+    #music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #fff;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    #music-btn.playing { animation: spin 6s linear infinite; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    #slide-indicator {
+      position: fixed;
+      top: 22px;
+      left: 18px;
+      z-index: 120;
+      display: none;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      color: var(--gold-dark);
+      background: rgba(255,255,255,0.8);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-soft);
+    }
+
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    #lightbox img { max-width: 95%; max-height: 85vh; border-radius: 10px; }
+
+    #toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2f2a24;
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      z-index: 10001;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO LATAR -->
+  <audio id="bg-music" loop>
+    <source src="https://files.catbox.moe/uv6rqf.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- EFEK KELOPAK BUNGA -->
+  <div id="petals-container"></div>
+
+  <!-- ORNAMEN BUNGA SUDUT (SVG) -->
+  <svg class="corner-flower corner-tl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 5 C25 10, 45 25, 55 55 C30 48, 12 30, 5 5Z" fill="#E9D8B0" opacity="0.7"/>
+    <path d="M12 0 C38 8, 60 18, 72 38 C46 38, 22 25, 12 0Z" fill="#C5A059" opacity="0.45"/>
+    <path d="M0 15 C8 40, 20 62, 40 76 C36 48, 22 28, 0 15Z" fill="#C5A059" opacity="0.4"/>
+    <circle cx="24" cy="24" r="6" fill="#C5A059" opacity="0.65"/>
+    <circle cx="42" cy="14" r="3" fill="#A6823E" opacity="0.5"/>
+    <circle cx="15" cy="44" r="3" fill="#A6823E" opacity="0.5"/>
+  </svg>
+  <svg class="corner-flower corner-br" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5 5 C25 10, 45 25, 55 55 C30 48, 12 30, 5 5Z" fill="#E9D8B0" opacity="0.7"/>
+    <path d="M12 0 C38 8, 60 18, 72 38 C46 38, 22 25, 12 0Z" fill="#C5A059" opacity="0.45"/>
+    <path d="M0 15 C8 40, 20 62, 40 76 C36 48, 22 28, 0 15Z" fill="#C5A059" opacity="0.4"/>
+    <circle cx="24" cy="24" r="6" fill="#C5A059" opacity="0.65"/>
+  </svg>
+
+  <div id="slide-indicator">1 / 8</div>
+  <button id="music-btn" onclick="toggleMusic()" title="Putar / Jeda Musik">♪</button>
+  <div id="toast">Notifikasi</div>
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" referrerpolicy="no-referrer" alt="Preview Foto">
+  </div>
+
+  <!-- COVER DEPAN -->
+  <div id="cover">
+    <img src="https://drive.google.com/thumbnail?id=1STZDPquRuVlcwj_DESAmuBWCQ1tTaJgW&sz=w1000" referrerpolicy="no-referrer" class="cover-bg" alt="Cover">
+    <div class="cover-overlay"></div>
+    <p class="cover-subtitle">The Wedding of</p>
+    <h1 class="cover-title font-script">Marlina & Ramli</h1>
+    <div class="guest-box">
+      <p>Kepada Yth; Bapak/Ibu/Saudara/i</p>
+      <div class="guest-name" id="guest-name-display">Tamu Undangan</div>
+      <p style="font-size: 0.78rem;">Di Tempat</p>
+    </div>
+    <button class="btn-gold" onclick="bukaUndangan()">✉ Buka Undangan</button>
+  </div>
+
+  <!-- AREA SLIDE (SEPERTI POWERPOINT) -->
+  <main id="slider">
+
+    <!-- SLIDE 1: HERO -->
+    <section class="slide active" data-index="0">
+      <div class="slide-inner">
+        <p class="cover-subtitle anim d1" style="color: var(--gold-dark);">The Wedding of</p>
+        <img src="https://drive.google.com/thumbnail?id=1STZDPquRuVlcwj_DESAmuBWCQ1tTaJgW&sz=w1000" referrerpolicy="no-referrer" alt="Marlina & Ramli" class="hero-photo anim d2">
+        <h2 class="hero-couple font-script anim d3">Marlina & Ramli</h2>
+        <p class="hero-date anim d4">13 . 01 . 2027</p>
+        <div class="anim d4" style="margin-top: 1.3rem;">
+          <button class="btn-outline" onclick="nextSlide()">Geser Selanjutnya ↓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: AYAT & SALAM -->
+    <section class="slide" data-index="1">
+      <div class="slide-inner">
+        <div class="frame-card">
+          <div class="font-script anim d1" style="font-size: 2.3rem; color: var(--gold-dark);">Marlina & Ramli</div>
+          <div class="ornament anim d1"></div>
+          <p class="arabic-text font-arabic anim d2">ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّٰهِ وَبَرَكَاتُهُ</p>
+          <p class="ayat-text anim d2" style="margin-bottom: 1rem; font-style: normal;">
+            Tanpa mengurangi rasa hormat, kami bermaksud mengundang Bapak/Ibu/Saudara/i pada acara pernikahan kami.
+          </p>
+          <div class="ornament anim d3"></div>
+          <p class="ayat-text anim d3">
+            "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+          </p>
+          <p class="ayat-source anim d4">QS. Ar-Rum : 21</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: MEMPELAI -->
+    <section class="slide" data-index="2">
+      <div class="slide-inner">
+        <div class="frame-card">
+          <h2 class="section-title font-script anim d1" style="font-size: 2.2rem;">Mempelai</h2>
+          <div class="person-card anim d2">
+            <img src="https://drive.google.com/thumbnail?id=1s31jyv-Ny4Mfv6EFdNbyK4XtmFET4Dn6&sz=w1000" referrerpolicy="no-referrer" alt="Marlina">
+            <h3 class="person-name font-serif">Marlina</h3>
+            <p class="person-parents">Putri Ketiga dari <strong>Bapak Jumadi & Ibu Pesta</strong></p>
+          </div>
+          <div class="ampersand font-script anim d3">&</div>
+          <div class="person-card anim d4">
+            <img src="https://drive.google.com/thumbnail?id=1jfO72Iq28DxSVRfgsqkhdoVIPsITjYEO&sz=w1000" referrerpolicy="no-referrer" alt="Muhamad Ramli Ananda Mas">
+            <h3 class="person-name font-serif">Muhamad Ramli Ananda Mas</h3>
+            <p class="person-parents">Putra Keempat dari <strong>Bapak Handi & Ibu Hana</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ACARA & COUNTDOWN -->
+    <section class="slide" data-index="3">
+      <div class="slide-inner">
+        <div class="frame-card">
+          <h2 class="section-title font-script anim d1">Wedding Event</h2>
+          <p class="section-subtitle anim d1">Rangkaian acara bahagia kami</p>
+          <div class="event-box anim d2">
+            <h3 class="font-serif">Akad Nikah & Resepsi</h3>
+            <p class="event-info"><strong>Rabu, 13 Januari 2027</strong></p>
+            <p class="event-info">Pukul 10.00 WITA - Selesai</p>
+            <p class="event-info" style="margin-top: 6px;"><strong>Buttu Ela / Limboro</strong></p>
+          </div>
+          <div class="countdown anim d3" id="countdown">
+            <div class="cd-box"><span class="cd-num" id="days">00</span><span class="cd-label">Hari</span></div>
+            <div class="cd-box"><span class="cd-num" id="hours">00</span><span class="cd-label">Jam</span></div>
+            <div class="cd-box"><span class="cd-num" id="minutes">00</span><span class="cd-label">Menit</span></div>
+            <div class="cd-box"><span class="cd-num" id="seconds">00</span><span class="cd-label">Detik</span></div>
+          </div>
+          <div class="event-actions anim d4">
+            <a href="https://maps.google.com/?q=Buttu+Ela+Limboro" target="_blank" class="btn-outline">📍 Lihat Lokasi</a>
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Marlina+%26+Ramli&dates=20270113T020000Z/20270113T080000Z&location=Buttu+Ela,+Limboro" target="_blank" class="btn-outline">📅 Kalender</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: GALERI -->
+    <section class="slide" data-index="4">
+      <div class="slide-inner">
+        <div class="frame-card">
+          <h2 class="section-title font-script anim d1">Galeri Bahagia</h2>
+          <p class="section-subtitle anim d1">MARLINA ⚭ RAMLI • 13 . 01 . 2027</p>
+          <div class="gallery-grid anim d2">
+            <img src="https://drive.google.com/thumbnail?id=1oNKOO7N-H8KFEcXkpTiuXA03-X4RMs7o&sz=w1000" referrerpolicy="no-referrer" class="gallery-item" onclick="openLightbox(this.src)" alt="Galeri 1">
+            <img src="https://drive.google.com/thumbnail?id=1borrdGB0wbNUH2KczDfVic2wjnE8sovB&sz=w1000" referrerpolicy="no-referrer" class="gallery-item" onclick="openLightbox(this.src)" alt="Galeri 2">
+            <img src="https://drive.google.com/thumbnail?id=1h4tnJFmh2qqfAT3f60pTTcCWlBuMCt3Q&sz=w1000" referrerpolicy="no-referrer" class="gallery-item" onclick="openLightbox(this.src)" alt="Galeri 3">
+            <img src="https://drive.google.com/thumbnail?id=1AcDhafrckgAMmt-Oy6c0cTRar-mADVZv&sz=w1000" referrerpolicy="no-referrer" class="gallery-item" onclick="openLightbox(this.src)" alt="Galeri 4">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: AMPLOP DIGITAL (REKENING & E-WALLET) -->
+    <section class="slide" data-index="5">
+      <div class="slide-inner">
+        <div class="frame-card">
+          <h2 class="section-title font-script anim d1">Amplop Digital</h2>
+          <p class="section-subtitle anim d1">Doa restu Anda merupakan karunia terindah. Jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:</p>
+
+          <!-- REKENING BANK -->
+          <div class="gift-card anim d2">
+            <div class="gift-bank">BANK BRI</div>
+            <div class="gift-number" id="rek1">1234-01-005678-53-9</div>
+            <div class="gift-owner">a.n. Marlina</div>
+            <button class="btn-copy" onclick="copyText('123401005678539', 'Nomor rekening BRI')">📋 Salin Nomor</button>
+          </div>
+
+          <!-- E-WALLET (DANA / OVO / GOPAY) -->
+          <div class="gift-card anim d3">
+            <div class="gift-bank">DANA / E-Wallet</div>
+            <div class="gift-number" id="rek2">0812-3456-7890</div>
+            <div class="gift-owner">a.n. Muhamad Ramli Ananda Mas</div>
+            <button class="btn-copy" onclick="copyText('081234567890', 'Nomor DANA')">📋 Salin Nomor</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: RSVP & UCAPAN -->
+    <section class="slide" data-index="6">
+      <div class="slide-inner">
+        <div class="frame-card">
+          <h2 class="section-title font-script anim d1" style="font-size: 2.2rem;">Kirim Ucapan</h2>
+          <form id="rsvpForm" class="rsvp-form anim d2">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" class="form-control" required placeholder="Masukkan nama Anda">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div class="form-group">
+                <label for="kehadiran">Kehadiran</label>
+                <select id="kehadiran" class="form-control" required>
+                  <option value="Hadir">Hadir</option>
+                  <option value="Tidak Hadir">Tidak Hadir</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="jumlah">Jumlah Tamu</label>
+                <select id="jumlah" class="form-control">
+                  <option value="1">1 Orang</option>
+                  <option value="2">2 Orang</option>
+                  <option value="3">3 Orang</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ucapan">Ucapan & Doa</label>
+              <textarea id="ucapan" class="form-control" rows="2" required placeholder="Tulis ucapan dan doa restu Anda..."></textarea>
+            </div>
+            <button type="submit" id="btnSubmit" class="btn-gold" style="width: 100%; padding: 9px;">Kirim Ucapan</button>
+          </form>
+          <div class="wishes-list anim d3" id="wishesContainer">
+            <p style="text-align: center; font-size: 0.8rem; color: #888;">Memuat ucapan...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: DOA & PENUTUP -->
+    <section class="slide" data-index="7">
+      <div class="slide-inner">
+        <div class="frame-card">
+          <h2 class="section-title font-script anim d1" style="font-size: 2.2rem;">Do'a & Penutup</h2>
+          <div class="ornament anim d1"></div>
+          <p class="arabic-text font-arabic anim d2" style="font-size: 1.45rem;">
+            بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+          </p>
+          <p class="ayat-text anim d2">
+            "Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, dan mengumpulkan kalian berdua dalam kebaikan."
+          </p>
+          <p class="ayat-source anim d2" style="margin-bottom: 1rem;">[HR. Abu Daud]</p>
+          <p class="ayat-text anim d3" style="font-style: normal; margin-bottom: 1rem;">
+            Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+          </p>
+          <p style="font-size: 0.8rem; color: var(--text-muted);" class="anim d4">Hormat Kami Yang Mengundang</p>
+          <h3 class="font-script anim d4" style="font-size: 2.8rem; color: var(--gold-dark); margin-top: 0.2rem;">Marlina & Ramli</h3>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NAVIGASI BAWAH -->
+  <nav id="bottom-nav">
+    <button class="nav-btn active" onclick="goToSlide(0)"><span class="ico">🏠</span><span>Home</span></button>
+    <button class="nav-btn" onclick="goToSlide(2)"><span class="ico">💑</span><span>Profil</span></button>
+    <button class="nav-btn" onclick="goToSlide(3)"><span class="ico">📅</span><span>Acara</span></button>
+    <button class="nav-btn" onclick="goToSlide(4)"><span class="ico">📷</span><span>Galeri</span></button>
+    <button class="nav-btn" onclick="goToSlide(5)"><span class="ico">🎁</span><span>Amplop</span></button>
+    <button class="nav-btn" onclick="goToSlide(6)"><span class="ico">💬</span><span>Ucapan</span></button>
+  </nav>
+
+  <!-- SCRIPT UMUM -->
+  <script>
+    // Ambil nama tamu dari URL ?to=Nama+Tamu
+    const params = new URLSearchParams(window.location.search);
+    const namaTamu = params.get('to') || 'Tamu Undangan';
+    document.getElementById('guest-name-display').innerText = namaTamu;
+    if (namaTamu !== 'Tamu Undangan') {
+      document.getElementById('nama').value = namaTamu;
+    }
+
+    // Generate kelopak bunga jatuh
+    const petalsContainer = document.getElementById('petals-container');
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      const size = Math.random() * 10 + 9;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (Math.random() * 7 + 8) + 's';
+      p.style.animationDelay = (Math.random() * 8) + 's';
+      p.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+      p.style.setProperty('--rot', (Math.random() * 360 + 180) + 'deg');
+      petalsContainer.appendChild(p);
+    }
+
+    // Navigasi Slide seperti PowerPoint
+    const slides = document.querySelectorAll('.slide');
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const indicator = document.getElementById('slide-indicator');
+    let currentSlide = 0;
+    let isOpened = false;
+
+    function updateNav() {
+      indicator.innerText = `${currentSlide + 1} / ${slides.length}`;
+      navBtns.forEach(btn => btn.classList.remove('active'));
+      if (currentSlide === 0 || currentSlide === 1) navBtns[0].classList.add('active');
+      else if (currentSlide === 2) navBtns[1].classList.add('active');
+      else if (currentSlide === 3) navBtns[2].classList.add('active');
+      else if (currentSlide === 4) navBtns[3].classList.add('active');
+      else if (currentSlide === 5) navBtns[4].classList.add('active');
+      else navBtns[5].classList.add('active');
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length || index === currentSlide) return;
+      slides[currentSlide].classList.remove('active');
+      if (index > currentSlide) slides[currentSlide].classList.add('prev');
+      else slides[currentSlide].classList.remove('prev');
+
+      slides[index].classList.remove('prev');
+      slides[index].classList.add('active');
+      slides[index].scrollTop = 0;
+      currentSlide = index;
+      updateNav();
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    // Dukungan swipe layar HP
+    let touchStartY = 0;
+    document.getElementById('slider').addEventListener('touchstart', e => {
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.getElementById('slider').addEventListener('touchend', e => {
+      if (!isOpened) return;
+      const touchEndY = e.changedTouches[0].screenY;
+      const diff = touchStartY - touchEndY;
+      const activeSlide = slides[currentSlide];
+      const atBottom = activeSlide.scrollHeight - activeSlide.scrollTop <= activeSlide.clientHeight + 10;
+      const atTop = activeSlide.scrollTop <= 10;
+
+      if (diff > 60 && atBottom) nextSlide();
+      else if (diff < -60 && atTop) prevSlide();
+    }, { passive: true });
+
+    // Dukungan tombol panah keyboard
+    window.addEventListener('keydown', e => {
+      if (!isOpened) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Buka Undangan & Musik
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let isPlaying = false;
+
+    function bukaUndangan() {
+      isOpened = true;
+      document.getElementById('cover').classList.add('open');
+      document.getElementById('bottom-nav').style.display = 'flex';
+      musicBtn.style.display = 'flex';
+      indicator.style.display = 'block';
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+      }).catch(e => console.log("Autoplay dicegah:", e));
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.innerHTML = '❚❚';
+        isPlaying = false;
+      } else {
+        music.play();
+        musicBtn.classList.add('playing');
+        musicBtn.innerHTML = '♪';
+        isPlaying = true;
+      }
+    }
+
+    // Salin Nomor Rekening / E-Wallet
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`${label} berhasil disalin!`);
+      }).catch(() => {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(`${label} berhasil disalin!`);
+      });
+    }
+
+    // Countdown
+    const targetDate = new Date("January 13, 2027 10:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      if (distance < 0) {
+        document.getElementById("countdown").innerHTML = "<p style='color:var(--gold-dark);font-weight:600;'>Acara Telah Dimulai</p>";
+        return;
+      }
+      document.getElementById("days").innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById("hours").innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+    }, 1000);
+
+    // Lightbox & Toast
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+    function closeLightbox() { document.getElementById('lightbox').style.display = 'none'; }
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  </script>
+
+  <!-- SCRIPT FIREBASE FIRESTORE (RSVP & BUKU UCAPAN REAL-TIME) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAYQm9XGO4X48O3Nt4jX20RGUgt0P9X9uc",
+      authDomain: "undangan-marlina-ramli.firebaseapp.com",
+      projectId: "undangan-marlina-ramli",
+      storageBucket: "undangan-marlina-ramli.firebasestorage.app",
+      messagingSenderId: "83891674415",
+      appId: "1:83891674415:web:c30d5f32eb14a95a51d5da"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const ucapanRef = collection(db, "ucapan");
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatWaktu(timestamp) {
+      if (!timestamp) return "Baru saja";
+      const date = timestamp.toDate();
+      return date.toLocaleString("id-ID", {
+        day: "numeric", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    const container = document.getElementById("wishesContainer");
+    const q = query(ucapanRef, orderBy("waktu", "desc"));
+
+    onSnapshot(q, (snapshot) => {
+      if (snapshot.empty) {
+        container.innerHTML = '<p style="text-align:center;font-size:0.8rem;color:#888;">Belum ada ucapan. Jadilah yang pertama!</p>';
+        return;
+      }
+      let html = "";
+      snapshot.forEach((doc) => {
+        const item = doc.data();
+        html += `
+          <div class="wish-item">
+            <div class="wish-header">
+              <span class="wish-name">${escapeHtml(item.nama)}</span>
+              <span class="wish-badge">${escapeHtml(item.kehadiran)}</span>
+            </div>
+            <p class="wish-text">${escapeHtml(item.ucapan)}</p>
+            <div class="wish-time">${formatWaktu(item.waktu)}</div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }, (error) => {
+      console.error("Error memuat ucapan:", error);
+      container.innerHTML = '<p style="text-align:center;font-size:0.8rem;color:#888;">Ucapan belum dapat dimuat.</p>';
+    });
+
+    const form = document.getElementById("rsvpForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmit");
+      const nama = document.getElementById("nama").value.trim();
+      const kehadiran = document.getElementById("kehadiran").value;
+      const jumlah = document.getElementById("jumlah").value;
+      const ucapan = document.getElementById("ucapan").value.trim();
+
+      if (!nama || !ucapan) return;
+
+      btn.disabled = true;
+      btn.innerText = "Mengirim...";
+
+      try {
+        await addDoc(ucapanRef, {
+          nama, kehadiran, jumlah, ucapan,
+          waktu: serverTimestamp()
+        });
+        form.reset();
+        showToast("Terima kasih atas ucapan & doa restunya!");
+      } catch (err) {
+        console.error("Gagal mengirim:", err);
+        showToast("Gagal mengirim data.");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Kirim Ucapan";
+      }
+    });
+  </script>
+</body>
+</html>

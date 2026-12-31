@@ -518,7 +518,7 @@
     <circle cx="24" cy="24" r="6" fill="#C5A059" opacity="0.65"/>
   </svg>
 
-  <div id="slide-indicator">1 / 8</div>
+  <div id="slide-indicator">1 / 7</div>
   <button id="music-btn" onclick="toggleMusic()" title="Putar / Jeda Musik">♪</button>
   <div id="toast">Notifikasi</div>
   <div id="lightbox" onclick="closeLightbox()">
@@ -706,8 +706,7 @@
     <button class="nav-btn" onclick="goToSlide(2)"><span class="ico">💑</span><span>Profil</span></button>
     <button class="nav-btn" onclick="goToSlide(3)"><span class="ico">📅</span><span>Acara</span></button>
     <button class="nav-btn" onclick="goToSlide(4)"><span class="ico">📷</span><span>Galeri</span></button>
-    <button class="nav-btn" onclick="goToSlide(5)"><span class="ico">🎁</span><span>Amplop</span></button>
-    <button class="nav-btn" onclick="goToSlide(6)"><span class="ico">💬</span><span>Ucapan</span></button>
+    <button class="nav-btn" onclick="goToSlide(5)"><span class="ico">💬</span><span>Ucapan</span></button>
   </nav>
 
   <!-- SCRIPT UMUM -->
@@ -743,16 +742,15 @@
     let currentSlide = 0;
     let isOpened = false;
 
-    function updateNav() {
-      indicator.innerText = `${currentSlide + 1} / ${slides.length}`;
-      navBtns.forEach(btn => btn.classList.remove('active'));
-      if (currentSlide === 0 || currentSlide === 1) navBtns[0].classList.add('active');
-      else if (currentSlide === 2) navBtns[1].classList.add('active');
-      else if (currentSlide === 3) navBtns[2].classList.add('active');
-      else if (currentSlide === 4) navBtns[3].classList.add('active');
-      else if (currentSlide === 5) navBtns[4].classList.add('active');
-      else navBtns[5].classList.add('active');
-    }
+   function updateNav() {
+    indicator.innerText = `${currentSlide + 1} / ${slides.length}`;
+    navBtns.forEach(btn => btn.classList.remove('active'));
+    if (currentSlide === 0 || currentSlide === 1) navBtns[0].classList.add('active');
+    else if (currentSlide === 2) navBtns[1].classList.add('active');
+    else if (currentSlide === 3) navBtns[2].classList.add('active');
+    else if (currentSlide === 4) navBtns[3].classList.add('active');
+    else navBtns[4].classList.add('active');
+  }
 
     function goToSlide(index) {
       if (index < 0 || index >= slides.length || index === currentSlide) return;

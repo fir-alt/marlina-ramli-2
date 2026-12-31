@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Undangan - Marlina & Ramli</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background: #FDFBF7; color: #333; padding: 20px; }
+    .container { max-width: 600px; margin: 0 auto; background: #fff; border: 1.5px solid #C5A059; border-radius: 14px; padding: 24px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+    h1 { font-size: 1.4rem; color: #A6823E; text-align: center; margin-bottom: 6px; }
+    p.sub { font-size: 0.85rem; color: #666; text-align: center; margin-bottom: 20px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    textarea { width: 100%; padding: 12px; border: 1px solid #DDD3C2; border-radius: 8px; font-size: 0.92rem; resize: vertical; }
+    textarea:focus { outline: none; border-color: #C5A059; }
+    .btn { background: #C5A059; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 12px; }
+    .btn:hover { background: #A6823E; }
+    .list { margin-top: 24px; }
+    .item { background: #FAF8F3; border: 1px solid #E8DFCE; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .item-name { font-weight: 600; font-size: 1rem; color: #333; margin-bottom: 4px; }
+    .item-link { font-size: 0.78rem; color: #777; word-break: break-all; margin-bottom: 10px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm { padding: 8px 14px; border-radius: 6px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; border: none; display: inline-block; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-copy { background: #333; color: #fff; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 30px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Generator Kirim Undangan</h1>
+    <p class="sub">Marlina & Ramli • 13 Januari 2027</p>
+
+    <label for="daftarTamu">Daftar Nama Tamu (1 nama per baris):</label>
+    <textarea id="daftarTamu" rows="5" placeholder="Contoh:&#10;Opick dan pasangan&#10;Budi Santoso&#10;Siti Aminah & Keluarga"></textarea>
+
+    <button class="btn" onclick="buatDaftar()">Buat Link & Pesan Otomatis</button>
+
+    <div class="list" id="hasilList"></div>
+  </div>
+
+  <div class="toast" id="toast">Pesan berhasil disalin!</div>
+
+  <script>
+    const BASE_URL = "https://fir-alt.github.io/marlina-ramli/";
+
+    function buatTeksPesan(nama, link) {
+      return `Kepada Yth.
+Bapak/Ibu/Saudara/i
+*${nama}*
+di tempat
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.
+
+Berikut link undangan kami:
+${link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu di acara pernikahan kami.
+
+Karena keterbatasan jarak dan waktu tidak dapat mengirimkan undangan ini secara langsung, maka melalui e-invitation ini dapat menjadi pengganti undangan resmi sehingga tujuan kami tersampaikan.
+
+Wassalamualaikum Warahmatullahi Wabarakatuh
+Hormat kami,
+*Marlina & Ramli*`;
+    }
+
+    function buatDaftar() {
+      const input = document.getElementById("daftarTamu").value;
+      const baris = input.split("\n").map(s => s.trim()).filter(s => s !== "");
+      const container = document.getElementById("hasilList");
+      container.innerHTML = "";
+
+      if (baris.length === 0) {
+        container.innerHTML = "<p style='text-align:center;color:#888;font-size:0.85rem;'>Masukkan minimal satu nama tamu.</p>";
+        return;
+      }
+
+      baris.forEach((nama, idx) => {
+        const link = `${BASE_URL}?to=${encodeURIComponent(nama)}`;
+        const pesan = buatTeksPesan(nama, link);
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <div class="item-name">${idx + 1}. ${escapeHtml(nama)}</div>
+          <div class="item-link">${escapeHtml(link)}</div>
+          <div class="actions">
+            <a href="${waUrl}" target="_blank" class="btn-sm btn-wa">Kirim ke WhatsApp</a>
+            <button class="btn-sm btn-copy" onclick='salinTeks(${JSON.stringify(pesan)})'>Salin Pesan</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function salinTeks(teks) {
+      navigator.clipboard.writeText(teks).then(() => {
+        const t = document.getElementById("toast");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2000);
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+  </script>
+</body>
+</html>
